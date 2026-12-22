@@ -36,6 +36,10 @@
       --tg-b: #167db8;
       --tg-shadow: rgba(41, 165, 227, 0.32);
       --card-shadow: 0 34px 95px rgba(0, 0, 0, 0.65), 0 8px 24px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      --modal-backdrop: radial-gradient(ellipse 65% 55% at 50% 45%, rgba(35, 38, 52, 0.45) 0%, rgba(7, 7, 10, 0.92) 72%);
+      --modal-surface: rgba(24, 24, 30, 0.9);
+      --modal-border: rgba(255, 255, 255, 0.14);
+      --player-bg: #070709;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -59,6 +63,10 @@
       --tg-b: #006da3;
       --tg-shadow: rgba(0, 136, 204, 0.25);
       --card-shadow: 0 28px 75px rgba(18, 20, 28, 0.16), 0 6px 18px rgba(18, 20, 28, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      --modal-backdrop: radial-gradient(ellipse 68% 58% at 50% 45%, rgba(255, 255, 255, 0.72) 0%, rgba(214, 219, 229, 0.94) 76%);
+      --modal-surface: rgba(255, 255, 255, 0.92);
+      --modal-border: rgba(17, 17, 20, 0.14);
+      --player-bg: #111216;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -716,20 +724,19 @@
     .work-meta strong { font-size: 14px; font-weight: 700; line-height: 1.2; }
     .work-meta small { font-size: 11.5px; color: rgba(243, 243, 246, 0.72); }
 
-    /* Обновлённый модальный видеоплеер */
+    /* Обновлённый модальный видеоплеер (темозависимый) */
     .modal {
       position: fixed;
       inset: 0;
-      background:
-        radial-gradient(ellipse 65% 55% at 50% 45%, rgba(35, 38, 52, 0.45) 0%, rgba(7, 7, 10, 0.92) 72%);
-      backdrop-filter: blur(18px) saturate(120%);
-      -webkit-backdrop-filter: blur(18px) saturate(120%);
+      background: var(--modal-backdrop);
+      backdrop-filter: blur(20px) saturate(135%);
+      -webkit-backdrop-filter: blur(20px) saturate(135%);
       display: none;
       place-items: center;
       padding: 24px 16px;
       z-index: 60;
       opacity: 0;
-      transition: opacity 0.3s var(--ease);
+      transition: opacity 0.3s var(--ease), background 0.35s var(--ease);
     }
     .modal.open {
       display: grid;
@@ -743,14 +750,14 @@
       width: 42px;
       height: 42px;
       border-radius: 50%;
-      border: 1px solid var(--pill-border);
-      background: var(--card-bg);
+      border: 1px solid var(--modal-border);
+      background: var(--modal-surface);
       color: var(--text);
       cursor: pointer;
       display: grid;
       place-items: center;
       z-index: 65;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.25);
     }
     .modal-close svg { width: 18px; height: 18px; }
 
@@ -761,8 +768,8 @@
       width: 48px;
       height: 48px;
       border-radius: 50%;
-      border: 1px solid var(--pill-border);
-      background: var(--card-bg);
+      border: 1px solid var(--modal-border);
+      background: var(--modal-surface);
       color: var(--text);
       cursor: pointer;
       display: grid;
@@ -770,7 +777,7 @@
       z-index: 65;
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.25);
       transition: transform 0.25s var(--ease), background 0.25s ease, border-color 0.25s ease, opacity 0.25s ease;
     }
     .modal-nav:hover {
@@ -797,7 +804,7 @@
       border-radius: 28px;
       padding: 4px;
       background: var(--card-bg);
-      box-shadow: 0 36px 96px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      box-shadow: 0 36px 96px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
       width: 100%;
       display: flex;
       justify-content: center;
@@ -810,12 +817,12 @@
       width: 100%;
       border-radius: 24px;
       overflow: hidden;
-      background: #070709;
+      background: var(--player-bg);
       position: relative;
     }
     .player.v { aspect-ratio: 9 / 16; max-height: 70dvh; }
     .player.h { aspect-ratio: 16 / 9; max-height: 70dvh; }
-    .player video, .player iframe { width: 100%; height: 100%; display: block; border: none; object-fit: contain; background: #000; }
+    .player video, .player iframe { width: 100%; height: 100%; display: block; border: none; object-fit: contain; background: var(--player-bg); }
 
     .modal-info {
       display: flex;
@@ -823,6 +830,13 @@
       align-items: center;
       text-align: center;
       gap: 6px;
+      padding: 10px 18px 14px;
+      border-radius: 22px;
+      background: var(--modal-surface);
+      border: 1px solid var(--modal-border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.16);
     }
     .modal-title {
       font-size: 16px;
@@ -848,7 +862,7 @@
       font-weight: 700;
       color: var(--circle-fg);
       background: var(--circle-bg);
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.24);
     }
     .modal-cta svg { width: 14px; height: 14px; }
 
@@ -982,7 +996,7 @@
 
       <div class="modal-info">
         <div class="modal-title" id="modalTitle">Название</div>
-        <div class="modal-counter" id="modalCounter">1 / 4 · Категория</div>
+        <div class="modal-counter" id="modalCounter">1 / 3 · Рилсы</div>
         <a class="modal-cta hover-lift" href="https://t.me/fraczor" target="_blank" rel="noopener noreferrer">
           <span>Заказать такой же монтаж</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M8 7h9v9"/></svg>
@@ -1026,14 +1040,6 @@
         type: "mp4",
         src: "videos/video3.mp4",
         thumb: "images/cover3.jpg"
-      },
-      {
-        title: "SEKTA Campaign",
-        cat: "Промо",
-        ratio: "9-16",
-        type: "mp4",
-        src: "videos/video4.mp4",
-        thumb: "images/cover4.jpg"
       }
     ];
 
