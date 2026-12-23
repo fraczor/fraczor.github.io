@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Fraczor — Сергей, монтажёр</title>
-  <meta name="description" content="Fraczor (Сергей) — монтажёр. Портфолио и связь в Telegram." />
+  <meta name="description" content="Fraczor (Сергей) — видеомонтаж для брендов и соцсетей. Портфолио и заказ в Telegram." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="icon" type="image/png" href="./favicon.png" />
@@ -194,6 +194,7 @@
       z-index: 30;
       backdrop-filter: blur(22px) saturate(140%);
       -webkit-backdrop-filter: blur(22px) saturate(140%);
+      background: rgba(14, 14, 17, 0.84);
       background: color-mix(in srgb, var(--bg) 76%, transparent);
       border-bottom: 1px solid var(--border);
     }
@@ -718,7 +719,7 @@
       box-shadow: 0 12px 26px var(--tg-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.32);
     }
 
-    /* Модальный плеер */
+    /* Модальный плеер (в стиле сайта-визитки: стрелки у ролика, компактная карточка внизу, синяя CTA с Telegram) */
     .modal {
       position: fixed;
       inset: 0;
@@ -727,38 +728,90 @@
       -webkit-backdrop-filter: blur(20px) saturate(135%);
       display: none;
       place-items: center;
-      padding: 24px;
+      padding: 24px 68px;
       z-index: 60;
+      overflow-y: auto;
     }
 
     .modal.open { display: grid; }
 
-    .modal-box {
-      width: 100%;
-      max-width: 940px;
-      border-radius: 34px;
-      padding: 22px;
-      background: var(--modal-surface);
-      box-shadow: var(--card-shadow);
+    .modal-close-top {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
       display: grid;
-      grid-template-columns: 1.38fr 0.62fr;
-      gap: 22px;
+      place-items: center;
+      z-index: 65;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-stage {
+      width: 100%;
+      max-width: 960px;
+      display: flex;
+      flex-direction: column;
       align-items: center;
+      gap: 14px;
+      margin: auto;
+    }
+
+    .modal-viewer-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+    }
+
+    .modal-nav-arrow {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .modal-nav-arrow:hover {
+      background: var(--tile-hover);
+      border-color: rgba(255, 255, 255, 0.24);
     }
 
     .modal-player {
-      border-radius: 24px;
+      border-radius: 26px;
       overflow: hidden;
       background: #0b0b0e;
       aspect-ratio: 16 / 9;
+      width: min(100%, 760px);
+      max-height: 70dvh;
       border: 1px solid var(--border);
+      box-shadow: var(--card-shadow);
     }
 
     .modal-player.vertical {
       aspect-ratio: 9 / 16;
-      max-height: 72dvh;
-      margin: 0 auto;
-      width: min(100%, 396px);
+      width: min(100%, 392px);
+      max-height: 70dvh;
     }
 
     .modal-player video {
@@ -768,34 +821,67 @@
       object-fit: contain;
     }
 
-    .modal-side {
+    .modal-meta-card {
+      width: min(100%, 392px);
+      border-radius: 22px;
+      padding: 14px 16px;
+      background: var(--modal-surface);
+      border: 1px solid var(--border);
+      box-shadow: 0 16px 42px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.1);
       display: flex;
       flex-direction: column;
-      gap: 12px;
-    }
-
-    .modal-controls {
-      display: flex;
+      align-items: center;
+      text-align: center;
       gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 6px;
     }
 
-    .m-btn {
-      padding: 10px 15px;
-      border-radius: 16px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
+    .modal-meta-card.wide {
+      width: min(100%, 760px);
+      flex-direction: row;
+      justify-content: space-between;
+      text-align: left;
+      gap: 16px;
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .modal-sub {
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .modal-tg-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      color: #fff;
+      font-size: 13px;
       font-weight: 700;
-      cursor: pointer;
+      white-space: nowrap;
+      background: linear-gradient(135deg, var(--tg-a), var(--tg-b));
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 12px 28px var(--tg-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.34);
     }
 
     @media (max-width: 900px) {
       .hero { grid-template-columns: 1fr; padding-top: 42px; }
       .hero h1 { font-size: clamp(30px, 7.2vw, 46px); }
       .portfolio-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .modal-box { grid-template-columns: 1fr; }
+      .modal { padding: 18px 14px; }
+      .modal-close-top { top: 12px; right: 12px; width: 40px; height: 40px; }
+      .modal-viewer-row { gap: 10px; }
+      .modal-nav-arrow { width: 40px; height: 40px; font-size: 20px; }
+      .modal-meta-card.wide { flex-direction: column; text-align: center; }
       .nav-links { display: none; }
     }
 
@@ -850,9 +936,9 @@
         <div class="exp-top reveal-item" style="--d: 360ms;">
           <span class="exp-label">Инструменты</span>
           <div class="stack-apps">
-            <img src="images/ae.webp" alt="After Effects" title="After Effects" />
+            <img src="images/ae.webp" alt="After Effects" title="After Effects" onerror="this.style.display='none'" />
             <span style="color:var(--muted);">×</span>
-            <img src="images/pr.webp" alt="Premiere Pro" title="Premiere Pro" />
+            <img src="images/pr.webp" alt="Premiere Pro" title="Premiere Pro" onerror="this.style.display='none'" />
           </div>
         </div>
         <div class="metrics">
@@ -894,19 +980,20 @@
     </footer>
   </div>
 
-  <div class="modal" id="modal" aria-hidden="true">
-    <div class="modal-box orbit-shell">
-      <div class="modal-player" id="modalPlayer"></div>
-      <div class="modal-side">
-        <div style="color:var(--muted);font-size:12.5px;font-weight:700;" id="modalCounter">1 / 9</div>
-        <h3 style="font-size:22px;font-weight:800;" class="grad-text" id="modalTitle">Название</h3>
-        <p style="color:var(--muted);font-size:14px;" id="modalCat">Рилсы</p>
-        <div class="modal-controls">
-          <button class="m-btn hover-lift" id="prevBtn" type="button">← Назад</button>
-          <button class="m-btn hover-lift" id="nextBtn" type="button">Далее →</button>
-          <button class="m-btn hover-lift" id="closeBtn" type="button">Закрыть</button>
+  <div class="modal" id="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close-top hover-lift" id="closeBtn" type="button" aria-label="Закрыть плеер">×</button>
+    <div class="modal-stage">
+      <div class="modal-viewer-row">
+        <button class="modal-nav-arrow hover-lift" id="prevBtn" type="button" aria-label="Предыдущий ролик">‹</button>
+        <div class="modal-player" id="modalPlayer"></div>
+        <button class="modal-nav-arrow hover-lift" id="nextBtn" type="button" aria-label="Следующий ролик">›</button>
+      </div>
+      <div class="modal-meta-card orbit-shell" id="modalMetaCard">
+        <div>
+          <div class="modal-title grad-text" id="modalTitle">Название</div>
+          <div class="modal-sub"><span id="modalCounter">1 / 9</span> · <span id="modalCat">Рилсы · 9:16</span></div>
         </div>
-        <a class="btn-primary hover-lift" style="margin-top:8px;justify-content:center;" href="https://t.me/fraczor" target="_blank" rel="noopener noreferrer">
+        <a class="modal-tg-btn hover-lift" href="https://t.me/fraczor" target="_blank" rel="noopener noreferrer">
           <svg class="tg-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6c.2-.9-.7-1.7-1.6-1.3L2.8 10.4c-.9.4-.9 1.6 0 2l4.5 1.4 1.7 5.5c.3.9 1.4 1.1 2 .4l2.5-2.7 4.7 3.5c.7.5 1.7.1 1.9-.8L21.9 4.6zM8.5 13.4l9.8-6.1-7.7 7.4-.3 3.1-1.8-4.4z"/></svg>
           <span>Заказать такой же монтаж</span>
         </a>
@@ -1011,7 +1098,7 @@
             </div>
           </div>
         `;
-        card.addEventListener("click", () => openModal(i));
+        card.addEventListener("click", () => openModal(i, card));
         gridEl.appendChild(card);
       });
 
@@ -1062,20 +1149,39 @@
 
     const modal = document.getElementById("modal");
     const modalPlayer = document.getElementById("modalPlayer");
+    const modalMetaCard = document.getElementById("modalMetaCard");
+    let lastTriggerEl = null;
 
     function syncModal() {
       const w = list[idx];
       if (!w) return;
       const isV = w.ratio === "9-16";
       modalPlayer.className = `modal-player ${isV ? "vertical" : ""}`;
+      modalMetaCard.className = `modal-meta-card orbit-shell ${isV ? "" : "wide"}`;
       modalPlayer.innerHTML = `<video src="${w.src}" controls autoplay playsinline preload="metadata"></video>`;
       document.getElementById("modalTitle").textContent = w.title;
       document.getElementById("modalCounter").textContent = `${idx + 1} / ${list.length}`;
       document.getElementById("modalCat").textContent = `${w.cat} · ${w.ratio.replace("-", ":")}`;
     }
 
-    function openModal(i) { idx = i; syncModal(); modal.classList.add("open"); }
-    function closeModal() { modal.classList.remove("open"); modalPlayer.innerHTML = ""; }
+    function openModal(i, triggerEl = null) {
+      lastTriggerEl = triggerEl || document.activeElement;
+      idx = i;
+      syncModal();
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+      document.getElementById("closeBtn").focus();
+    }
+
+    function closeModal() {
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+      modalPlayer.innerHTML = "";
+      if (lastTriggerEl && typeof lastTriggerEl.focus === "function") {
+        lastTriggerEl.focus();
+      }
+    }
+
     function step(d) { idx = (idx + d + list.length) % list.length; syncModal(); }
 
     document.getElementById("closeBtn").addEventListener("click", closeModal);
@@ -1083,7 +1189,7 @@
     document.getElementById("nextBtn").addEventListener("click", () => step(1));
     modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeModal();
+      if (e.key === "Escape" && modal.classList.contains("open")) closeModal();
       if (modal.classList.contains("open")) {
         if (e.key === "ArrowLeft") step(-1);
         if (e.key === "ArrowRight") step(1);
