@@ -727,36 +727,13 @@
       object-fit: contain;
       display: block;
       flex-shrink: 0;
-      border-radius: 6px;
-      padding: 2px;
-      background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.04) 72%);
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.32);
-      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.48));
-      transition: transform 0.35s var(--ease), filter 0.35s var(--ease), background 0.35s var(--ease);
-    }
-
-    [data-theme="dark"] .order-pill .cta-anim-ico,
-    [data-theme="dark"] .btn-contact-top .cta-anim-ico {
-      background: radial-gradient(circle at 50% 50%, rgba(234, 179, 8, 0.24) 0%, rgba(255, 255, 255, 0.08) 74%);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(234, 179, 8, 0.22);
-    }
-
-    [data-theme="dark"] .btn-contact-primary .cta-anim-ico,
-    [data-theme="dark"] .modal-contact-btn .cta-anim-ico {
-      background: rgba(18, 18, 22, 0.88);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.38), 0 0 0 1px rgba(18, 18, 22, 0.16);
-      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
-    }
-
-    [data-theme="light"] .cta-anim-ico {
-      background: rgba(255, 255, 255, 0.86);
-      box-shadow: 0 3px 10px rgba(18, 20, 28, 0.16), 0 0 0 1px rgba(17, 17, 20, 0.08);
-      filter: drop-shadow(0 2px 4px rgba(18, 20, 28, 0.18));
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.5));
+      transition: transform 0.35s var(--ease), filter 0.35s var(--ease);
     }
 
     [data-open-contacts]:hover .cta-anim-ico {
       transform: scale(1.14);
-      filter: drop-shadow(0 5px 12px rgba(234, 179, 8, 0.32));
+      filter: drop-shadow(0 4px 9px rgba(0, 0, 0, 0.6));
     }
 
     .ch-ico-img {
